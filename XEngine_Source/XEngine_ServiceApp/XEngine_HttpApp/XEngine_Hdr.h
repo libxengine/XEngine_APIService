@@ -108,7 +108,6 @@ using namespace std;
 #include "XEngine_TaskPost/TaskPost_Image.h"
 #include "XEngine_TaskPost/TaskPost_Deamon.h"
 #include "XEngine_TaskPost/TaskPost_Machine.h"
-#include "XEngine_TaskPost/TaskPost_AVRecord.h"
 //get
 #include "XEngine_TaskGet/TaskGet_IDCard.h"
 #include "XEngine_TaskGet/TaskGet_Bank.h"
@@ -171,11 +170,6 @@ extern XENGINE_DEAMONAPPLIST st_DeamonAppConfig;
 #pragma comment(lib,"XEngine_RfcComponents/RfcComponents_NTPProtocol.lib")
 #pragma comment(lib,"XEngine_RfcComponents/RfcComponents_DNSProtocol.lib")
 #pragma comment(lib,"XEngine_SystemSdk/XEngine_SystemApi")
-#pragma comment(lib,"XEngine_AVCodec/XEngine_VideoCodec.lib")
-#pragma comment(lib,"XEngine_AVCodec/XEngine_AudioCodec.lib")
-#pragma comment(lib,"XEngine_AVCodec/XEngine_AVHelp.lib")
-#pragma comment(lib,"XEngine_AVCodec/XEngine_AVFormat.lib")
-#pragma comment(lib,"XEngine_AVCodec/XEngine_AVFilter.lib")
 #pragma comment(lib,"Ws2_32.lib")
 #pragma comment(lib,"Dbghelp.lib")
 #ifdef _DEBUG

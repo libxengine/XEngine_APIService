@@ -241,7 +241,6 @@ bool HTTPTask_TastPost_Handle(RFCCOMPONENTS_HTTP_REQPARAM* pSt_HTTPParam, LPCXST
 	LPCXSTR lpszParamImage = _X("image");
 	LPCXSTR lpszParamDeamon = _X("deamon");
 	LPCXSTR lpszParamMachine = _X("machine");
-	LPCXSTR lpszParamAVRecord = _X("avrecord");
 
 	memset(tszKey, '\0', XPATH_MAX);
 	memset(tszValue, '\0', XPATH_MAX);
@@ -380,26 +379,6 @@ bool HTTPTask_TastPost_Handle(RFCCOMPONENTS_HTTP_REQPARAM* pSt_HTTPParam, LPCXST
 
 			BaseLib_String_GetKeyValue(pptszList[1], "=", tszKey, tszType);
 			HTTPTask_TastPost_Machine(lpszClientAddr, lpszMSGBuffer, nMSGLen, _ttxoi(tszType));
-		}
-		else if (0 == _tcsxnicmp(lpszParamAVRecord, tszValue, _tcsxlen(lpszParamAVRecord)))
-		{
-			//信息收集接口:http://app.xyry.org:5501/api?function=avrecord&params1=start 或者 stop
-			XCHAR tszType[64];
-			memset(tszType, '\0', sizeof(tszType));
-
-			BaseLib_String_GetKeyValue(pptszList[1], "=", tszKey, tszType);
-			if (0 == _tcsxnicmp(_X("start"), tszType, 5))
-			{
-				HTTPTask_TaskPost_AVRecordStart(lpszClientAddr, lpszMSGBuffer, nMSGLen);
-			}
-			else if (0 == _tcsxnicmp(_X("list"), tszType, 5))
-			{
-				HTTPTask_TaskPost_AVRecordList(lpszClientAddr);
-			}
-			else
-			{
-				HTTPTask_TaskPost_AVRecordStop(lpszClientAddr);
-			}
 		}
 		else
 		{
