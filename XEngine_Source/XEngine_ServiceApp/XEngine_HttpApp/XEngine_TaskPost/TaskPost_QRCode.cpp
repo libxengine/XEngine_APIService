@@ -19,8 +19,6 @@ bool HTTPTask_TaskPost_QRCode(LPCXSTR lpszClientAddr, LPCXSTR lpszMsgBuffer, int
 	if (0 == nType)
 	{
 		ModuleProtocol_Parse_QRCode(lpszMsgBuffer, nMsgLen, &st_QRCode);
-		//_tcsxcpy(st_HDRParam.tszMimeType, st_QRCode.tszFmtBuffer + 1);
-
 		if (ModuleHelp_QRCode_QREncodecMemory(st_QRCode.tszMsgBuffer, m_MemoryRecv.get(), &nRVLen, st_QRCode.tszFmtBuffer))
 		{
 			XEngine_Network_Send(lpszClientAddr, m_MemoryRecv.get(), nRVLen, st_QRCode.tszFmtBuffer);

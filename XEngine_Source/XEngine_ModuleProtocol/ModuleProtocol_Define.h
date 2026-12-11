@@ -656,45 +656,6 @@ extern "C" bool ModuleProtocol_Packet_ImageAttr(XCHAR* ptszMsgBuffer, int* pInt_
 *********************************************************************/
 extern "C" bool ModuleProtocol_Packet_ImageText(XCHAR* ptszMsgBuffer, int* pInt_MsgLen, XCHAR*** pppListStr, int nListCount);
 /********************************************************************
-函数名称：ModuleProtocol_Packet_EnumDevice
-函数功能：打包枚举的设备信息
- 参数.一：ptszMsgBuffer
-  In/Out：Out
-  类型：字符指针
-  可空：N
-  意思：输出打包的数据信息
- 参数.二：pInt_MsgLen
-  In/Out：Out
-  类型：整数型指针
-  可空：N
-  意思：输出打包大小
- 参数.三：pppSt_AudioList
-  In/Out：In
-  类型：三级指针
-  可空：N
-  意思：输入要打包的音频设备信息
- 参数.四：pppSt_VideoList
-  In/Out：In
-  类型：三级指针
-  可空：N
-  意思：输入要打包的视频设备信息
- 参数.五：nACount
-  In/Out：In
-  类型：整数型
-  可空：Y
-  意思：输入音频设备个数
- 参数.六：nVCount
-  In/Out：In
-  类型：整数型
-  可空：Y
-  意思：输入视频设备个数
-返回值
-  类型：逻辑型
-  意思：是否成功
-备注：
-*********************************************************************/
-extern "C" bool ModuleProtocol_Packet_EnumDevice(XCHAR* ptszMsgBuffer, int* pInt_MsgLen, AVHELP_DEVICEINFO*** pppSt_AudioList, AVHELP_DEVICEINFO*** pppSt_VideoList, int nACount, int nVCount);
-/********************************************************************
 函数名称：ModuleProtocol_Packet_ListFile
 函数功能：打包文件列表信息
  参数.一：ptszMsgBuffer
