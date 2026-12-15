@@ -12,7 +12,7 @@ bool HTTPTask_TaskPost_Plugin(LPCXSTR lpszClientAddr, LPCXSTR lpszMsgBuffer, int
 	for (int i = 0; i < nListCount; i++)
 	{
 		XENGINE_PLUGININFO st_PluginInfo = {};
-		if (!PluginExtension_Loader_GetForModule(pptszListFile[i], st_PluginInfo.tszPluginFile, st_PluginInfo.tszPluginName, st_PluginInfo.tszPluginVer, st_PluginInfo.tszPluginAuthor, st_PluginInfo.tszPluginDesc))
+		if (!PluginExtension_Loader_Get(pptszListFile[i], st_PluginInfo.tszPluginFile, st_PluginInfo.tszPluginName, st_PluginInfo.tszPluginVer, st_PluginInfo.tszPluginAuthor, st_PluginInfo.tszPluginDesc))
 		{
 			XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_ERROR, _X("HTTP客户端:%s,请求获取插件信息失败,错误码:%lX"), lpszClientAddr, PluginExtension_GetLastError());
 			continue;

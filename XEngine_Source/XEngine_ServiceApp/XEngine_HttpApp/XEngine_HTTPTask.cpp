@@ -428,12 +428,9 @@ bool HTTPTask_TastPost_Handle(RFCCOMPONENTS_HTTP_REQPARAM* pSt_HTTPParam, LPCXST
 		else if (0 == _tcsxnicmp(lpszParamLocker, tszValue, _tcsxlen(lpszParamLocker)))
 		{
 			//是不是分布式锁
-			XCHAR tszLockToken[128];
-			XCHAR tszLockType[64];
-			
+			XCHAR tszLockToken[128] = {};
+			XCHAR tszLockType[64] = {};
 			memset(tszKey, '\0', sizeof(tszKey));
-			memset(tszLockToken, '\0', sizeof(tszLockToken));
-			memset(tszLockType, '\0', sizeof(tszLockType));
 
 			BaseLib_String_GetKeyValue(pptszList[1], "=", tszKey, tszLockToken);
 			BaseLib_String_GetKeyValue(pptszList[2], "=", tszKey, tszLockType);
