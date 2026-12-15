@@ -1279,8 +1279,8 @@ bool CModuleProtocol_Parse::ModuleProtocol_Parse_Oil(LPCXSTR lpszMsgBuffer, int 
 	return true;
 }
 /********************************************************************
-函数名称：ModuleProtocol_Parse_AVRecord
-函数功能：解析屏幕录制协议
+函数名称：ModuleProtocol_Parse_Plugin
+函数功能：解析插件协议
  参数.一：lpszMsgBuffer
   In/Out：In
   类型：常量字符指针
@@ -1301,7 +1301,7 @@ bool CModuleProtocol_Parse::ModuleProtocol_Parse_Oil(LPCXSTR lpszMsgBuffer, int 
   意思：是否成功
 备注：
 *********************************************************************/
-bool CModuleProtocol_Parse::ModuleProtocol_Parse_AVRecord(LPCXSTR lpszMsgBuffer, int nMsgLen, XENGINE_AVRECORD* pSt_AVRecord)
+bool CModuleProtocol_Parse::ModuleProtocol_Parse_Plugin(LPCXSTR lpszMsgBuffer, int nMsgLen, XENGINE_PLUGININFO* pSt_PluginInfo)
 {
 	ModuleProtocol_IsErrorOccur = false;
 
@@ -1325,21 +1325,5 @@ bool CModuleProtocol_Parse::ModuleProtocol_Parse_AVRecord(LPCXSTR lpszMsgBuffer,
 
 	Json::Value st_JsonObject = st_JsonRoot["data"];
 
-	if (!st_JsonObject["tszVideoDevice"].isNull())
-	{
-		_tcsxcpy(pSt_AVRecord->tszVideoDevice, st_JsonObject["tszVideoDevice"].asCString());
-	}
-	if (!st_JsonObject["tszAudioDevice"].isNull())
-	{
-		_tcsxcpy(pSt_AVRecord->tszAudioDevice, st_JsonObject["tszAudioDevice"].asCString());
-	}
-	if (!st_JsonObject["tszFilePath"].isNull())
-	{
-		_tcsxcpy(pSt_AVRecord->tszFilePath, st_JsonObject["tszFilePath"].asCString());
-	}
-	if (!st_JsonObject["tszRsolution"].isNull())
-	{
-		_tcsxcpy(pSt_AVRecord->tszRsolution, st_JsonObject["tszRsolution"].asCString());
-	}
 	return true;
 }

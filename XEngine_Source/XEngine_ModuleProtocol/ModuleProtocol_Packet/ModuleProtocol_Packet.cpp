@@ -1544,6 +1544,63 @@ bool CModuleProtocol_Packet::ModuleProtocol_Packet_BackNotify(XCHAR* ptszMSGBuff
 	return true;
 }
 /********************************************************************
+函数名称：ModuleProtocol_Packet_Plugin
+函数功能：插件列表打包函数
+ 参数.一：ptszMsgBuffer
+  In/Out：Out
+  类型：字符指针
+  可空：N
+  意思：输出打包的数据信息
+ 参数.二：pInt_MsgLen
+  In/Out：Out
+  类型：整数型指针
+  可空：N
+  意思：输出打包大小
+ 参数.三：pStl_ListPlugins
+  In/Out：In
+  类型：容器指针
+  可空：N
+  意思：输入要打包的数据
+返回值
+  类型：逻辑型
+  意思：是否成功
+备注：
+*********************************************************************/
+bool CModuleProtocol_Packet::ModuleProtocol_Packet_Plugin(XCHAR* ptszMSGBuffer, int* pInt_MSGLen, list<XENGINE_PLUGININFO>* pStl_ListPlugins)
+{
+	ModuleProtocol_IsErrorOccur = false;
+
+	if ((NULL == ptszMSGBuffer) || (NULL == pInt_MSGLen))
+	{
+		ModuleProtocol_IsErrorOccur = true;
+		ModuleProtocol_dwErrorCode = ERROR_XENGINE_APISERVICE_MODULE_PROTOCOL_PACKET_PARAMENT;
+		return false;
+	}
+	Json::Value st_JsonRoot;
+	Json::Value st_JsonArray;
+	Json::StreamWriterBuilder st_JsonBuilder;
+
+	for (const auto& plugin : *pStl_ListPlugins)
+	{
+		Json::Value st_JsonObject;
+
+		st_JsonObject["tszPluginFile"] = plugin.tszPluginFile;
+		st_JsonObject["tszPluginName"] = plugin.tszPluginName;
+		st_JsonObject["tszPluginVer"] = plugin.tszPluginVer;
+		st_JsonObject["tszPluginAuthor"] = plugin.tszPluginAuthor;
+		st_JsonObject["tszPluginDesc"] = plugin.tszPluginDesc;
+		st_JsonArray.append(st_JsonObject);
+	}
+	st_JsonRoot["code"] = 0;
+	st_JsonRoot["msg"] = "success";
+	st_JsonRoot["data"] = st_JsonArray;
+	st_JsonBuilder["emitUTF8"] = true;
+
+	*pInt_MSGLen = Json::writeString(st_JsonBuilder, st_JsonRoot).length();
+	memcpy(ptszMSGBuffer, Json::writeString(st_JsonBuilder, st_JsonRoot).c_str(), *pInt_MSGLen);
+	return true;
+}
+/********************************************************************
 函数名称：ModuleProtocol_Packet_P2PLan
 函数功能：响应同步局域网地址列表
  参数.一：ptszMsgBuffer

@@ -228,6 +228,7 @@ bool HTTPTask_TastPost_Handle(RFCCOMPONENTS_HTTP_REQPARAM* pSt_HTTPParam, LPCXST
 	LPCXSTR lpszParamPhone = _X("phone");
 	LPCXSTR lpszParamIPAddr = _X("ip");
 	LPCXSTR lpszParamMacInfo = _X("mac");
+	LPCXSTR lpszParamPlugin = _X("plugin");
 	//post
 	LPCXSTR lpszParamP2PClient = _X("p2p");
 	LPCXSTR lpszParamZIPCode = _X("zipcode");
@@ -516,6 +517,11 @@ bool HTTPTask_TastPost_Handle(RFCCOMPONENTS_HTTP_REQPARAM* pSt_HTTPParam, LPCXST
 				BaseLib_String_GetKeyValue(pptszList[2], "=", tszKey, tszTPStr);
 				HTTPTask_TaskGet_APIModule(lpszClientAddr, tszValue, tszSDBuffer, tszTPStr);
 			}
+		}
+		else if (0 == _tcsxnicmp(lpszParamPlugin, tszValue, _tcsxlen(lpszParamPlugin)))
+		{
+			//插件处理 http://127.0.0.1:5501/api?function=plugin&type=0
+			HTTPTask_TaskPost_Plugin(lpszClientAddr, NULL, 0);
 		}
 		else
 		{

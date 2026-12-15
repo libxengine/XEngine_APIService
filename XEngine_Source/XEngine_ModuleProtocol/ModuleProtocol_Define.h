@@ -833,6 +833,30 @@ extern "C" bool ModuleProtocol_Packet_MacInfo(XCHAR* ptszMSGBuffer, int* pInt_MS
 备注：
 *********************************************************************/
 extern "C" bool ModuleProtocol_Packet_BackNotify(XCHAR* ptszMSGBuffer, int* pInt_MSGLen, int nCode, int nOPerator, LPCXSTR lpszSourceStr, LPCXSTR lpszDestStr, LPCXSTR lpszAPIStr);
+/********************************************************************
+函数名称：ModuleProtocol_Packet_Plugin
+函数功能：插件列表打包函数
+ 参数.一：ptszMsgBuffer
+  In/Out：Out
+  类型：字符指针
+  可空：N
+  意思：输出打包的数据信息
+ 参数.二：pInt_MsgLen
+  In/Out：Out
+  类型：整数型指针
+  可空：N
+  意思：输出打包大小
+ 参数.三：pStl_ListPlugins
+  In/Out：In
+  类型：容器指针
+  可空：N
+  意思：输入要打包的数据
+返回值
+  类型：逻辑型
+  意思：是否成功
+备注：
+*********************************************************************/
+extern "C" bool ModuleProtocol_Packet_Plugin(XCHAR* ptszMSGBuffer, int* pInt_MSGLen, list<XENGINE_PLUGININFO>* pStl_ListPlugins);
 /************************************************************************/
 /*                         导出的协议解析函数                           */
 /************************************************************************/
@@ -1256,8 +1280,8 @@ extern "C" bool ModuleProtocol_Parse_Machine(LPCXSTR lpszMsgBuffer, int nMsgLen,
 *********************************************************************/
 extern "C" bool ModuleProtocol_Parse_Oil(LPCXSTR lpszMsgBuffer, int nMsgLen, XENGINE_OILINFO* pSt_OilInfo);
 /********************************************************************
-函数名称：ModuleProtocol_Parse_AVRecord
-函数功能：解析屏幕录制协议
+函数名称：ModuleProtocol_Parse_Plugin
+函数功能：解析插件协议
  参数.一：lpszMsgBuffer
   In/Out：In
   类型：常量字符指针
@@ -1278,4 +1302,4 @@ extern "C" bool ModuleProtocol_Parse_Oil(LPCXSTR lpszMsgBuffer, int nMsgLen, XEN
   意思：是否成功
 备注：
 *********************************************************************/
-extern "C" bool ModuleProtocol_Parse_AVRecord(LPCXSTR lpszMsgBuffer, int nMsgLen, XENGINE_AVRECORD* pSt_AVRecord);
+extern "C" bool ModuleProtocol_Parse_Plugin(LPCXSTR lpszMsgBuffer, int nMsgLen, XENGINE_PLUGININFO* pSt_PluginInfo);

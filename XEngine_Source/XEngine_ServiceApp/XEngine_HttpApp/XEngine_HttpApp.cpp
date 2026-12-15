@@ -484,7 +484,7 @@ int main(int argc, char** argv)
 					XCHAR tszModuleName[128] = {};
 					XCHAR tszModuleAuthor[64] = {};
 					XCHAR tszModuleVer[64] = {};
-					PluginExtension_Loader_GetForModule(pptszListFile[i], tszModuleName, tszModuleVer, tszModuleAuthor);
+					PluginExtension_Loader_GetForModule(pptszListFile[i], NULL, tszModuleName, tszModuleVer, tszModuleAuthor);
 					XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_INFO, _X("启动服务中,加载Lib模块插件中,当前第:%d 个加载成功,路径:%s,方法名:%s,作者:%s,版本:V%s"), nLibCount, pptszListFile[i], tszModuleName, tszModuleAuthor, tszModuleVer);
 				}
 				else
@@ -511,7 +511,7 @@ int main(int argc, char** argv)
 					XCHAR tszModuleName[128] = {};
 					XCHAR tszModuleAuthor[64] = {};
 					XCHAR tszModuleVer[64] = {};
-					PluginExtension_Loader_GetForModule(pptszListFile[i], tszModuleName, tszModuleVer, tszModuleAuthor);
+					PluginExtension_Loader_GetForModule(pptszListFile[i], NULL, tszModuleName, tszModuleVer, tszModuleAuthor);
 					XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_INFO, _X("启动服务中,加载Lua模块插件中,当前第:%d 个加载成功,路径:%s,方法名:%s,作者:%s,版本:V%s"), nLuaCount, pptszListFile[i], tszModuleName, tszModuleAuthor, tszModuleVer);
 				}
 				else
