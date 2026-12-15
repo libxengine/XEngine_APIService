@@ -38,6 +38,7 @@ jobs:
         with:
           repository: microsoft/vcpkg
           path: vcpkg     
+          ref: 2026.10.16
          
       - name: vcpkg install (x86)
         if: matrix.platform == 'x86'  
