@@ -1,3 +1,27 @@
+XEngine_APIService V3.18.0.1001
+
+ci:限制freebsd和suse版本
+ci:使用token获取系统最新版本
+ci:删除lmac-intel构建
+增加:通过http post获取插件列表
+修改:vs c++构建版本
+更新:依赖库
+修正:windows的运行时库错误
+修正:windows生成coredump失败的问题
+修正:zodiac插件字符集问题
+删除:音视频采集支持,使用avcodec 替代
+
+ci:limit freebsd and opensuse system version
+ci:use token get last version
+ci:delete mac intel build
+added:plugin list api for http post
+modify:vs c++ build version to 20
+update:depend library
+fixed:crt runtime error on vs
+fixed:can not create handle by self for locker
+fixed:string charset incorrect for plugin zodiac
+delete:av record support and use avcodecapp instead
+======================================================================================
 XEngine_APIService V3.17.0.1001
 
 ci:增加opensuse 和 freebsd和ubuntu26.04支持
