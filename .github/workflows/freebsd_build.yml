@@ -57,6 +57,7 @@ jobs:
           arch: ${{ matrix.freebsd-arch }}
           usesh: true
           prepare: |
+            pkg update -f
             pkg install -y gcc cmake gmake git pkgconf jq unzip curl wget bash
           run: |
             latest_tag=$(curl -s -H "Authorization: Bearer ${{ github.token }}" https://api.github.com/repos/libxengine/libxengine/releases/latest | jq -r .tag_name)

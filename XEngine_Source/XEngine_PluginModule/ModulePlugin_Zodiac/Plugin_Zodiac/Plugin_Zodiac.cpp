@@ -143,9 +143,22 @@ bool CPlugin_Zodiac::PluginCore_Call(XCHAR* ptszMsgBuffer, int* pInt_MsgLen, LPC
 	Plugin_Zodiac_Chinese(tszValueName, tszChineseZodiac);
 	Plugin_Zodiac_English(tszValueName, tszEnglishZodiac);
 
+#ifdef _MSC_BUILD
+	XCHAR tszUTFName1[XPATH_MIN] = {};
+	XCHAR tszUTFName2[XPATH_MIN] = {};
+	XCHAR tszUTFName3[XPATH_MIN] = {};
+	BaseLib_Charset_AnsiToUTF(tszValueName, tszUTFName1);
+	BaseLib_Charset_AnsiToUTF(tszChineseZodiac, tszUTFName2);
+	BaseLib_Charset_AnsiToUTF(tszEnglishZodiac, tszUTFName3);
+
+	st_JsonObject["tszDate"] = tszUTFName1;
+	st_JsonObject["tszChineseZodiac"] = tszUTFName2;
+	st_JsonObject["tszEnglishZodiac"] = tszUTFName3;
+#else
 	st_JsonObject["tszDate"] = tszValueName;
 	st_JsonObject["tszChineseZodiac"] = tszChineseZodiac;
 	st_JsonObject["tszEnglishZodiac"] = tszEnglishZodiac;
+#endif
 	st_JsonRoot["data"] = st_JsonObject;
 	st_JsonRoot["code"] = 0;
 	st_JsonRoot["msg"] = "success";

@@ -62,7 +62,7 @@ else ifeq ($(PLATFORM),mac)
 	LOADSO += -L /opt/homebrew/opt/leptonica/lib -L /opt/homebrew/opt/opencv@4/lib -L /opt/homebrew/opt/tesseract/lib -L /opt/homebrew/opt/qrencode/lib
 	LIBFLAG = -dynamiclib
 	LIBEX = -lpthread -ldl
-	LOADBIN = -Wl,-rpath,@loader_path/./
+	LOADBIN = -Wl,-dead_strip_dylibs -Wl,-rpath,@loader_path/./
 else ifeq ($(PLATFORM),freebsd)
 	PLATVER = -D __FREEBSD__
 	FILEEXT = so

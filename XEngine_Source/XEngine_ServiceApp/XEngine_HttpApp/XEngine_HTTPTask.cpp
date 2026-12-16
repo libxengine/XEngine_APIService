@@ -228,6 +228,7 @@ bool HTTPTask_TastPost_Handle(RFCCOMPONENTS_HTTP_REQPARAM* pSt_HTTPParam, LPCXST
 	LPCXSTR lpszParamPhone = _X("phone");
 	LPCXSTR lpszParamIPAddr = _X("ip");
 	LPCXSTR lpszParamMacInfo = _X("mac");
+	LPCXSTR lpszParamPlugin = _X("plugin");
 	//post
 	LPCXSTR lpszParamP2PClient = _X("p2p");
 	LPCXSTR lpszParamZIPCode = _X("zipcode");
@@ -241,7 +242,6 @@ bool HTTPTask_TastPost_Handle(RFCCOMPONENTS_HTTP_REQPARAM* pSt_HTTPParam, LPCXST
 	LPCXSTR lpszParamImage = _X("image");
 	LPCXSTR lpszParamDeamon = _X("deamon");
 	LPCXSTR lpszParamMachine = _X("machine");
-	LPCXSTR lpszParamAVRecord = _X("avrecord");
 
 	memset(tszKey, '\0', XPATH_MAX);
 	memset(tszValue, '\0', XPATH_MAX);
@@ -381,26 +381,6 @@ bool HTTPTask_TastPost_Handle(RFCCOMPONENTS_HTTP_REQPARAM* pSt_HTTPParam, LPCXST
 			BaseLib_String_GetKeyValue(pptszList[1], "=", tszKey, tszType);
 			HTTPTask_TastPost_Machine(lpszClientAddr, lpszMSGBuffer, nMSGLen, _ttxoi(tszType));
 		}
-		else if (0 == _tcsxnicmp(lpszParamAVRecord, tszValue, _tcsxlen(lpszParamAVRecord)))
-		{
-			//信息收集接口:http://app.xyry.org:5501/api?function=avrecord&params1=start 或者 stop
-			XCHAR tszType[64];
-			memset(tszType, '\0', sizeof(tszType));
-
-			BaseLib_String_GetKeyValue(pptszList[1], "=", tszKey, tszType);
-			if (0 == _tcsxnicmp(_X("start"), tszType, 5))
-			{
-				HTTPTask_TaskPost_AVRecordStart(lpszClientAddr, lpszMSGBuffer, nMSGLen);
-			}
-			else if (0 == _tcsxnicmp(_X("list"), tszType, 5))
-			{
-				HTTPTask_TaskPost_AVRecordList(lpszClientAddr);
-			}
-			else
-			{
-				HTTPTask_TaskPost_AVRecordStop(lpszClientAddr);
-			}
-		}
 		else
 		{
 			ModuleProtocol_Packet_Common(tszSDBuffer, &nSDLen, ERROR_XENGINE_PROTOCL_HTTP_FAILURE, _X("request url is incorrect"));
@@ -448,12 +428,9 @@ bool HTTPTask_TastPost_Handle(RFCCOMPONENTS_HTTP_REQPARAM* pSt_HTTPParam, LPCXST
 		else if (0 == _tcsxnicmp(lpszParamLocker, tszValue, _tcsxlen(lpszParamLocker)))
 		{
 			//是不是分布式锁
-			XCHAR tszLockToken[128];
-			XCHAR tszLockType[64];
-			
+			XCHAR tszLockToken[128] = {};
+			XCHAR tszLockType[64] = {};
 			memset(tszKey, '\0', sizeof(tszKey));
-			memset(tszLockToken, '\0', sizeof(tszLockToken));
-			memset(tszLockType, '\0', sizeof(tszLockType));
 
 			BaseLib_String_GetKeyValue(pptszList[1], "=", tszKey, tszLockToken);
 			BaseLib_String_GetKeyValue(pptszList[2], "=", tszKey, tszLockType);
@@ -537,6 +514,11 @@ bool HTTPTask_TastPost_Handle(RFCCOMPONENTS_HTTP_REQPARAM* pSt_HTTPParam, LPCXST
 				BaseLib_String_GetKeyValue(pptszList[2], "=", tszKey, tszTPStr);
 				HTTPTask_TaskGet_APIModule(lpszClientAddr, tszValue, tszSDBuffer, tszTPStr);
 			}
+		}
+		else if (0 == _tcsxnicmp(lpszParamPlugin, tszValue, _tcsxlen(lpszParamPlugin)))
+		{
+			//插件处理 http://127.0.0.1:5501/api?function=plugin&type=0
+			HTTPTask_TaskPost_Plugin(lpszClientAddr, NULL, 0);
 		}
 		else
 		{

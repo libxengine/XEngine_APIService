@@ -79,10 +79,7 @@ LONG WINAPI Coredump_ExceptionFilter(EXCEPTION_POINTERS* pExceptionPointers)
 {
 	static int i = 0;
 	XCHAR tszFileStr[XPATH_MAX] = {};
-	XCHAR tszTimeStr[128] = {};
-	BaseLib_Time_TimeToStr(tszTimeStr);
-	_xstprintf(tszFileStr, _X("./XEngine_Coredump/dumpfile_%s_%d.dmp"), tszTimeStr, i++);
-
+	_xstprintf(tszFileStr, _X("./XEngine_Coredump/dumpfile_%lld_%d.dmp"), time(NULL), i++);
 	XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_FATAL, _X("主程序:软件崩溃,写入dump:%s"), tszFileStr);
 
 	HANDLE hDumpFile = CreateFileA(tszFileStr, GENERIC_READ | GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
@@ -91,7 +88,7 @@ LONG WINAPI Coredump_ExceptionFilter(EXCEPTION_POINTERS* pExceptionPointers)
 		MINIDUMP_EXCEPTION_INFORMATION st_DumpInfo = {};
 		st_DumpInfo.ExceptionPointers = pExceptionPointers;
 		st_DumpInfo.ThreadId = GetCurrentThreadId();
-		st_DumpInfo.ClientPointers = TRUE;
+		st_DumpInfo.ClientPointers = FALSE;
 
 		// 写入 dump 文件
 		MiniDumpWriteDump(GetCurrentProcess(), GetCurrentProcessId(), hDumpFile, MiniDumpNormal, &st_DumpInfo, NULL, NULL);
@@ -452,7 +449,6 @@ int main(int argc, char** argv)
 		goto XENGINE_SERVICEAPP_EXIT;
 	}
 	XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_INFO, _X("启动服务中,启动进程管理线程成功"));
-
 	//初始化插件配置
 	_tcsxcpy(st_PluginParam.tszAPIVersion, st_ServiceConfig.st_XVer.pStl_ListVer->front().c_str());
 	_tcsxcpy(st_PluginParam.tszXEngineVer, BaseLib_Version_XNumberStr());
@@ -484,7 +480,7 @@ int main(int argc, char** argv)
 					XCHAR tszModuleName[128] = {};
 					XCHAR tszModuleAuthor[64] = {};
 					XCHAR tszModuleVer[64] = {};
-					PluginExtension_Loader_GetForModule(pptszListFile[i], tszModuleName, tszModuleVer, tszModuleAuthor);
+					PluginExtension_Loader_Get(pptszListFile[i], NULL, tszModuleName, tszModuleVer, tszModuleAuthor);
 					XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_INFO, _X("启动服务中,加载Lib模块插件中,当前第:%d 个加载成功,路径:%s,方法名:%s,作者:%s,版本:V%s"), nLibCount, pptszListFile[i], tszModuleName, tszModuleAuthor, tszModuleVer);
 				}
 				else
@@ -511,7 +507,7 @@ int main(int argc, char** argv)
 					XCHAR tszModuleName[128] = {};
 					XCHAR tszModuleAuthor[64] = {};
 					XCHAR tszModuleVer[64] = {};
-					PluginExtension_Loader_GetForModule(pptszListFile[i], tszModuleName, tszModuleVer, tszModuleAuthor);
+					PluginExtension_Loader_Get(pptszListFile[i], NULL, tszModuleName, tszModuleVer, tszModuleAuthor);
 					XLOG_PRINT(xhLog, XENGINE_HELPCOMPONENTS_XLOG_IN_LOGLEVEL_INFO, _X("启动服务中,加载Lua模块插件中,当前第:%d 个加载成功,路径:%s,方法名:%s,作者:%s,版本:V%s"), nLuaCount, pptszListFile[i], tszModuleName, tszModuleAuthor, tszModuleVer);
 				}
 				else

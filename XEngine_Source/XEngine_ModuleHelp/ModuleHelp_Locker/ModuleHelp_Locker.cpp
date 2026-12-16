@@ -53,8 +53,10 @@ CModuleHelp_Locker::~CModuleHelp_Locker()
 	}
 	pSt_LockInfo->enLockStatus = ENUM_MODULEHELP_LOCKSTATUS_NOTUSED;
 
-	BaseLib_Handle_Create(pxhToken);
-
+	if (*pxhToken == 0)
+	{
+		BaseLib_Handle_Create(pxhToken);
+	}
 	st_Locker.lock();
 	stl_MapLocker.insert(make_pair(*pxhToken, pSt_LockInfo));
 	st_Locker.unlock();

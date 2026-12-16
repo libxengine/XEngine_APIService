@@ -8,7 +8,7 @@ bool HTTPTask_TaskGet_Locker(LPCXSTR lpszClientAddr, __int64x xhToken, ENUM_XENG
 	if (ENUM_XENGINE_APISERVICE_LOCKER_TYPE_CREATE == enLockType)
 	{
 		//创建
-		XNETHANDLE xhLocker = 0;
+		XNETHANDLE xhLocker = xhToken;
 		ModuleHelp_Locker_Create(&xhLocker);
 		ModuleProtocol_Packet_Locker(tszSDBuffer, &nSDLen, xhLocker);
 		XEngine_Network_Send(lpszClientAddr, tszSDBuffer, nSDLen);

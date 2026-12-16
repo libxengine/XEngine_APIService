@@ -101,7 +101,6 @@ typedef enum
 #define ERROR_XENGINE_PROTOCL_HTTP_SUCCESS 0x0000                          //成功
 #define ERROR_XENGINE_PROTOCL_HTTP_JSON 0x0001                             //JSON错误
 #define ERROR_XENGINE_PROTOCL_HTTP_OPEN 0x0002                             //打开失败
-#define ERROR_XENGINE_PROTOCL_HTTP_DEVICE 0x0003                           //打开设备失败
 #define ERROR_XENGINE_PROTOCL_HTTP_INIT 0x0004                             //初始化失败
 #define ERROR_XENGINE_PROTOCL_HTTP_STARTED 0x0005                          //已经在录制中了
 #define ERROR_XENGINE_PROTOCL_HTTP_DISABLE 0x0006                          //服务不可用
@@ -300,9 +299,10 @@ typedef struct
 }XENGINE_OILINFO;
 typedef struct
 {
-	XCHAR tszFilePath[XPATH_MID];                 //文件路径
-	XCHAR tszVideoDevice[XPATH_MIN];              //视频设备
-	XCHAR tszAudioDevice[XPATH_MIN];              //音频设备
-	XCHAR tszRsolution[64];                       //分辨率
-}XENGINE_AVRECORD;
+	XCHAR tszPluginFile[XPATH_MID];               //文件路径
+	XCHAR tszPluginName[XPATH_MID];               //插件名称
+	XCHAR tszPluginVer[XPATH_MIN];                //插件版本
+	XCHAR tszPluginAuthor[XPATH_MIN];             //插件作者
+	XCHAR tszPluginDesc[XPATH_MIN];               //插件描述	
+}XENGINE_PLUGININFO;
 #pragma pack(pop)

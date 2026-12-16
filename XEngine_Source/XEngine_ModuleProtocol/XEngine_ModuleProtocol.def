@@ -21,7 +21,6 @@ EXPORTS
 	ModuleProtocol_Packet_WordFilterList
 	ModuleProtocol_Packet_ImageAttr
 	ModuleProtocol_Packet_ImageText
-	ModuleProtocol_Packet_EnumDevice
 	ModuleProtocol_Packet_ListFile
 	ModuleProtocol_Packet_Machine
 	ModuleProtocol_Packet_OilInfo
@@ -29,6 +28,7 @@ EXPORTS
 	ModuleProtocol_Packet_IPAddr
 	ModuleProtocol_Packet_MacInfo
 	ModuleProtocol_Packet_BackNotify
+	ModuleProtocol_Packet_Plugin
 	ModuleProtocol_Packet_P2PLan
 	ModuleProtocol_Packet_P2PWLan
 	ModuleProtocol_Packet_P2PWList
@@ -49,4 +49,4 @@ EXPORTS
 	ModuleProtocol_Parse_Weather
 	ModuleProtocol_Parse_Machine
 	ModuleProtocol_Parse_Oil
-	ModuleProtocol_Parse_AVRecord
+	ModuleProtocol_Parse_Plugin
